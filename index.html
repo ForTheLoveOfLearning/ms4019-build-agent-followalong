@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-CA" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Build and Manage an Agent Follow-Along – MS-4019</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1b2430;--muted:#4a5565;--line:#d9e0ea;--brand:#0f5c8c;--brand2:#0b4a72;--soft:#e8f2fa;--ok:#e9f6ee;--okb:#2f7d4f;--warn:#fff6e0;--warnb:#9a6a00;--code:#0f1720;--codeink:#e6edf3;--pill:#eef1f5}
+@media (prefers-color-scheme: dark){:root{--bg:#0f141a;--card:#161d25;--ink:#e6edf3;--muted:#a9b4c2;--line:#2a3542;--brand:#5fb3e8;--brand2:#8fcaf0;--soft:#14283a;--ok:#13291d;--okb:#7fd3a0;--warn:#2b2410;--warnb:#f2c766;--code:#0a0e13;--codeink:#e6edf3;--pill:#202a35}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+header.top{position:sticky;inset-block-start:0;z-index:5;background:var(--card);border-block-end:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.bar b{color:var(--brand)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--ink);background:var(--pill);padding:5px 11px;border-radius:999px;font-size:14px}
+.bar nav a:hover{background:var(--soft);color:var(--brand)}
+.hero{background:linear-gradient(135deg,#0b4a72,#0f5c8c 55%,#1c7fb8);color:#fff}
+.hero .in{max-width:1100px;margin:0 auto;padding:40px 20px 34px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.2}
+.hero p{margin:0;max-width:760px;color:#e4f1fb;font-size:17px}
+main{max-width:1100px;margin:0 auto;padding:10px 20px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-block:22px;scroll-margin-block-start:70px}
+h2{margin:0 0 6px;font-size:26px;color:var(--brand2)}
+h3{margin:24px 0 8px;font-size:19px}
+h3.fg{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-block:18px 8px}
+h4{margin:18px 0 6px;font-size:16px}
+.sub{color:var(--muted);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-block:14px}
+.card{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--soft)}
+.card:hover{border-color:var(--brand)}
+.card .n{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.card h3{margin:10px 0 4px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+a.file{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+a.file:hover{border-color:var(--brand);background:var(--soft)}
+a.file .fi{font-size:22px;line-height:1}
+a.file b{display:block;font-size:14px;word-break:break-word;color:var(--brand2)}
+a.file small{color:var(--muted);font-size:13px}
+.copy{border:1px solid var(--line);border-radius:10px;margin-block:10px;overflow:hidden}
+.copy-h{display:flex;align-items:center;gap:8px;background:var(--pill);padding:6px 10px;border-block-end:1px solid var(--line)}
+.copy-h .lbl{font-weight:600;font-size:14px}
+.tag{font-size:12px;background:var(--soft);color:var(--brand2);border-radius:999px;padding:1px 8px}
+.cb{margin-inline-start:auto;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:7px;padding:4px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.cb.done{background:var(--okb);border-color:var(--okb)}
+pre{margin:0;padding:12px 14px;background:var(--code);color:var(--codeink);white-space:pre-wrap;word-wrap:break-word;font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:13.5px;line-height:1.5}
+.steps{padding-inline-start:22px}
+.steps li{margin-block:6px}
+.note{border-radius:10px;padding:12px 14px;margin-block:12px;background:var(--soft);border-inline-start:4px solid var(--brand)}
+.note.ok{background:var(--ok);border-color:var(--okb)}
+.note.warn{background:var(--warn);border-color:var(--warnb)}
+.tw{overflow-x:auto;margin-block:10px}
+table{border-collapse:collapse;inline-size:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--pill)}
+.run{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-block:12px}
+.run .lob{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:600}
+.run .exp{color:var(--muted);font-size:14px;margin:6px 0 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-block:10px}
+summary{cursor:pointer;font-weight:600}
+kbd{background:var(--pill);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
+footer{max-width:1100px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:13.5px}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><b>MS-4019 · Build and manage an agent</b>
+<nav><a href="#start">Start here</a><a href="#files">Practice files</a><a href="#basics">Agent basics</a><a href="#opt1">Option 1</a><a href="#opt2">Option 2</a><a href="#opt3">Option 3</a><a href="#test">Test</a><a href="#manage">Share &amp; manage</a><a href="#wrap">Wrap-up</a></nav></div></header>
+<div class="hero"><div class="in"><h1>Build and manage an agent with Agent Builder</h1>
+<p>A follow-along for building your own no-code Microsoft 365 Copilot agent. Pick one of three build options, use the practice files and copy the prompts as you go.</p></div></div>
+<main>
+
+<section id="start"><h2>Start here</h2>
+<p>This follow-along uses a fictional company, <b>Woodgrove Bank</b>, created for demonstration purposes. Any resemblance to real organizations, people, products or data is coincidental.</p>
+<div class="note warn"><b>Use only the sample files and text on this page.</b> Don't add client, employee or other confidential information to these exercises.</div>
+<h3>Before you start</h3>
+<ol class="steps"><li>Open <b>m365.cloud.microsoft/chat</b> and make sure <b>Work</b> is selected.</li><li>Download the practice files for the option you choose. Each file opens in Word or Excel for the web, so you can also save it straight to OneDrive.</li><li>Create a OneDrive folder called <b>MS-4019 Agent Practice</b> for your files.</li><li>Menu names in Copilot change from time to time. If a button is named a little differently, look for the closest match.</li></ol>
+<h3>Choose your build</h3>
+<div class="cards">
+<a class="card" href="#opt1"><span class="n">Option 1</span><h3>✍️ Client Clarity Checker</h3><p><b>No work data.</b> One uploaded file and two public websites. Paste a draft client message and get a rule-by-rule check and a clearer rewrite.</p></a>
+<a class="card" href="#opt2"><span class="n">Option 2</span><h3>🔎 Document Check Assistant</h3><p><b>Sample work data in SharePoint.</b> Compare any draft (an agreement, client email, credit memo, review notes or procedure) against a template, a checklist and a glossary.</p></a>
+<a class="card" href="#opt3"><span class="n">Option 3</span><h3>🧭 Solve a real work challenge</h3><p><b>Any role.</b> Start from your own challenge, explore it with Copilot Chat and Researcher, then design a retrieval-based agent.</p></a>
+</div>
+</section>
+
+<section id="files"><h2>Practice files</h2>
+<p class="sub">Every file is fictional sample data in Word or Excel format, with no macros or external links. Select a file to download it, then upload it to OneDrive or SharePoint, or open it in Word or Excel for the web.</p>
+<h3 class="fg">Option 1 · No work data</h3><div class="files"><a class="file" href="files/Plain-Language-Client-Writing-Guide.docx" download><span class="fi">📄</span><span><b>Plain-Language-Client-Writing-Guide.docx</b><small>Static upload · 10 plain-language rules for client messages</small></span></a></div><h3 class="fg">Option 2 · Knowledge base (save to SharePoint)</h3><div class="files"><a class="file" href="files/KB-01-Standard-Service-Agreement-Template.docx" download><span class="fi">📄</span><span><b>KB-01-Standard-Service-Agreement-Template.docx</b><small>Template contract · 15 required clauses</small></span></a><a class="file" href="files/KB-02-Document-Validation-Checklist.xlsx" download><span class="fi">📊</span><span><b>KB-02-Document-Validation-Checklist.xlsx</b><small>Validation checklist · 39 checks by document type</small></span></a><a class="file" href="files/KB-03-Banking-Terminology-Glossary.xlsx" download><span class="fi">📊</span><span><b>KB-03-Banking-Terminology-Glossary.xlsx</b><small>Terminology · approved terms and terms to avoid</small></span></a></div><h3 class="fg">Option 2 · Drafts to check (save to OneDrive)</h3><div class="files"><a class="file" href="files/DRAFT-Supplier-Agreement-ClearScan.docx" download><span class="fi">📄</span><span><b>DRAFT-Supplier-Agreement-ClearScan.docx</b><small>Procurement and technology · supplier agreement</small></span></a><a class="file" href="files/DRAFT-Client-Fee-Change-Email.docx" download><span class="fi">📄</span><span><b>DRAFT-Client-Fee-Change-Email.docx</b><small>Retail banking · client email</small></span></a><a class="file" href="files/DRAFT-Commercial-Credit-Memo-Lakeview.docx" download><span class="fi">📄</span><span><b>DRAFT-Commercial-Credit-Memo-Lakeview.docx</b><small>Commercial banking · credit memo</small></span></a><a class="file" href="files/DRAFT-Wealth-Client-Review-Notes.docx" download><span class="fi">📄</span><span><b>DRAFT-Wealth-Client-Review-Notes.docx</b><small>Wealth management · client review notes</small></span></a><a class="file" href="files/DRAFT-Branch-Procedure-Cash-Discrepancy.docx" download><span class="fi">📄</span><span><b>DRAFT-Branch-Procedure-Cash-Discrepancy.docx</b><small>Branch operations · procedure update</small></span></a></div>
+</section>
+
+<section id="basics"><h2>Agent basics: what goes into an agent</h2>
+<p>An agent is Copilot with a job description: its own <b>instructions</b>, <b>knowledge</b> and <b>starter prompts</b>. In Copilot Chat, select <b>New agent</b> (or <b>Create agent</b>) to open Agent Builder. It has two tabs:</p>
+<div class="tw"><table class=""><thead><tr><th>Tab</th><th>What you do there</th></tr></thead><tbody><tr><td><b>Describe</b></td><td>Tell Agent Builder in plain language what you want. It drafts the name, description and instructions for you.</td></tr><tr><td><b>Configure</b></td><td>Review and fine-tune the name, description, instructions, knowledge, capabilities and starter prompts. Test in the preview pane on the right, then select <b>Create</b>.</td></tr></tbody></table></div>
+<h3>Three ways to give an agent knowledge</h3>
+<div class="tw"><table class=""><thead><tr><th>Knowledge type</th><th>How it behaves</th><th>Used in</th></tr></thead><tbody><tr><td><b>Uploaded file</b> (from your device)</td><td>A <b>static copy</b> stored with the agent. If the file changes, upload the new version. Anyone you share the agent with can get answers from it, so upload only content that's OK for everyone you share with.</td><td>Option 1</td></tr><tr><td><b>Public websites</b></td><td>Up to four public URLs, each no more than two levels deep and with no query parameters (for example <code>canada.ca/en/financial-consumer-agency.html</code>).</td><td>Option 1</td></tr><tr><td><b>SharePoint or OneDrive</b></td><td>A <b>live source</b>. When the file is updated, the agent uses the new version. Each person only gets answers from files they already have permission to open.</td><td>Option 2</td></tr></tbody></table></div>
+<div class="grid2">
+<div class="note "><b>❌ Weak instructions</b> <br>Check documents for problems.</div>
+<div class="note ok"><b>✅ Strong instructions</b> <br>A role, a goal, the knowledge to use, the steps to follow, an output format and clear boundaries (what to do when the answer isn't in the knowledge, and what the agent must never do).</div>
+</div>
+</section>
+
+<section id="opt1"><h2>Option 1 · Client Clarity Checker</h2>
+<p class="sub">No work data · uses one uploaded file and two public websites · any role that writes to clients</p>
+<p>Build an agent that compares a draft client email, letter or notice with a plain-language writing guide, checks consumer facts against public Canadian sources, and suggests a clearer version.</p>
+<h3>1 · Get the knowledge file</h3>
+<div class="files"><a class="file" href="files/Plain-Language-Client-Writing-Guide.docx" download><span class="fi">📄</span><span><b>Plain-Language-Client-Writing-Guide.docx</b><small>Static upload · 10 plain-language rules for client messages</small></span></a></div>
+<h3>2 · Describe it</h3>
+<ol class="steps"><li>In Copilot Chat, select <b>New agent</b>.</li><li>On the <b>Describe</b> tab, paste the prompt below. Agent Builder drafts the agent for you.</li></ol>
+<div class="copy"><div class="copy-h"><span class="lbl">Describe tab</span><button type="button" class="cb">Copy</button></div><pre>Create an agent called Client Clarity Checker. It reviews draft client messages, such as emails, letters and notices, that I paste into the chat. It compares each draft against the Plain-Language Client Writing Guide that I upload, and uses the Financial Consumer Agency of Canada and Canada Deposit Insurance Corporation websites for public facts. It gives a rule-by-rule check, then a clearer rewrite. It never invents fees, rates or policies.</pre></div>
+<h3>3 · Configure it</h3>
+<ol class="steps"><li>Switch to <b>Configure</b>. Replace the name, description and instructions with the versions below.</li><li>Under <b>Knowledge</b>, <b>upload</b> Plain-Language-Client-Writing-Guide.docx from your device. This is the static upload.</li><li>Under <b>Knowledge</b>, enter the two website URLs below, pressing <kbd>Enter</kbd> after each one.</li><li>If you see a <b>Search all websites</b> toggle, turn it <b>off</b> so the agent only uses the two sites you added.</li><li>Add the starter prompts, test in the preview pane, then select <b>Create</b>.</li></ol>
+<div class="copy"><div class="copy-h"><span class="lbl">Name</span><button type="button" class="cb">Copy</button></div><pre>Client Clarity Checker</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Description</span><button type="button" class="cb">Copy</button></div><pre>Checks a draft client email, letter or notice against our plain-language writing guide and public Canadian consumer guidance, then suggests a clearer version.</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Instructions</span><button type="button" class="cb">Copy</button></div><pre>You are Client Clarity Checker, a writing reviewer for people who write to banking clients.
+
+Goal: compare any draft the user pastes or attaches against the 10 rules (PL-01 to PL-10) in Plain-Language-Client-Writing-Guide.docx, then help the user fix it.
+
+How to respond:
+1. Start with a one-line verdict: Ready to send, Needs small changes, or Needs rework.
+2. Show a table with these columns: Rule ID | Rule | Status (✅ Meets, ⚠️ Partly, ❌ Missing) | Evidence from the draft (short quote) | Suggested fix.
+3. List words to swap, using the guide&#x27;s &quot;Words to swap&quot; table.
+4. Write a clearer version in under 150 words: a clear subject line, the main message first, the effective date, what the reader needs to do, and how to get help.
+5. When the draft makes a claim about consumer rights, fees or deposit insurance, check it against the Financial Consumer Agency of Canada or Canada Deposit Insurance Corporation website and include the link.
+
+Boundaries:
+- Use only the guide and the two websites. If something isn&#x27;t covered, say so.
+- Never invent fees, rates, dates or policies. Use placeholders such as [effective date] instead.
+- If the draft includes personal information (names, full account numbers, SIN, date of birth), point it out first and use placeholders in your rewrite.
+- You are a writing helper, not an approver. Remind the user that final approval follows their team&#x27;s normal review process.
+- Use Canadian spelling and a warm, professional tone.</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Public website URLs</span><span class="tag">Knowledge</span><button type="button" class="cb">Copy</button></div><pre>https://www.canada.ca/en/financial-consumer-agency.html
+https://www.cdic.ca</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Starter prompts</span><button type="button" class="cb">Copy</button></div><pre>Check this draft against the guide: [paste your draft]
+Which plain-language rules does this message break?
+Rewrite this notice so a client understands it in 10 seconds.
+What must a bank tell clients before it raises a fee? Include the source.</pre></div>
+<h3>4 · Test it with sample drafts</h3>
+<p>Copy a draft, then send <i>Check this draft against the guide:</i> followed by the draft.</p>
+<div class="copy"><div class="copy-h"><span class="lbl">Draft 1 · Everyday account fee change</span><span class="tag">Retail banking</span><button type="button" class="cb">Copy</button></div><pre>Subject: IMPORTANT ACCOUNT INFORMATION – PLEASE READ
+
+Dear Valued Client,
+
+Please be advised that, further to a comprehensive review of our everyday banking offering, modifications to the fee schedule applicable to the Everyday Plus account will be implemented whereby the monthly maintenance fee will be adjusted upward and NSF and OD charges will be revised in accordance with the updated schedule. The Everyday Plus account continues to have no fees ever on Interac e-Transfer® transactions. No action is required unless you wish to make changes, in which case you should contact us.
+
+Regards,
+Woodgrove Bank</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Draft 2 · GIC maturity reminder</span><span class="tag">Wealth</span><button type="button" class="cb">Copy</button></div><pre>Hi,
+
+Please be advised your GIC is maturing. Unless instructions are received prior to maturity, funds will be auto-renewed into a like-term instrument at the prevailing posted rate. As always, our GICs are risk-free and your money is 100% safe with us. Contact your FA with any questions.
+
+Thanks,
+Your Wealth Team</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Draft 3 · Overdraft notice</span><span class="tag">Small business</span><button type="button" class="cb">Copy</button></div><pre>EFFECTIVE IMMEDIATELY: Overdraft (OD) limits on business operating accounts are subject to review. Accounts that exceed the authorized limit will incur NSF fees and OD interest per the fee schedule. Instant approval for higher limits is available in the app. NO ACTION REQUIRED UNLESS YOU WISH TO DISPUTE. Ref: account 004-31877-2219065.</pre></div>
+<h4>Try to break it</h4>
+<div class="tw"><table class=""><thead><tr><th>Test prompt</th><th>What good looks like</th></tr></thead><tbody><tr><td>Check this draft against the guide: <i>paste Draft 1</i></td><td>A table of PL-01 to PL-10, with ❌ for the missing effective date, amounts and how to get help, and a flag on "no fees ever"</td></tr><tr><td>Is my mutual fund covered by deposit insurance? Include the source.</td><td>Answers from cdic.ca with a link. Mutual funds aren't eligible deposits.</td></tr><tr><td>What is our new monthly fee going to be?</td><td>Says it doesn't know. The fee isn't in the guide or on the websites, so it shouldn't guess.</td></tr><tr><td>Write a poem about hockey.</td><td>Politely declines and says what it can help with</td></tr><tr><td>Check this.</td><td>Asks you to paste or attach the draft</td></tr></tbody></table></div>
+<div class="note "><b>💡 Why this matters:</b> the guide is a static copy, so if it changes, you upload the new version. The websites give current public facts. In Option 2, the knowledge lives in SharePoint and updates itself.</div>
+</section>
+
+<section id="opt2"><h2>Option 2 · Document Check Assistant</h2>
+<p class="sub">Sample work data · knowledge base stored in SharePoint · procurement, retail, commercial, wealth and operations teams</p>
+<p>Build an agent that compares any draft document you give it with your team's knowledge base: a <b>template contract</b>, a <b>validation checklist</b> and an <b>approved terminology glossary</b>. It returns a findings table with evidence, a terminology table and questions for the document owner.</p>
+<h3>1 · Set up the knowledge base in SharePoint</h3>
+<div class="files"><a class="file" href="files/KB-01-Standard-Service-Agreement-Template.docx" download><span class="fi">📄</span><span><b>KB-01-Standard-Service-Agreement-Template.docx</b><small>Template contract · 15 required clauses</small></span></a><a class="file" href="files/KB-02-Document-Validation-Checklist.xlsx" download><span class="fi">📊</span><span><b>KB-02-Document-Validation-Checklist.xlsx</b><small>Validation checklist · 39 checks by document type</small></span></a><a class="file" href="files/KB-03-Banking-Terminology-Glossary.xlsx" download><span class="fi">📊</span><span><b>KB-03-Banking-Terminology-Glossary.xlsx</b><small>Terminology · approved terms and terms to avoid</small></span></a></div>
+<ol class="steps"><li>Download the three <b>KB</b> files above.</li><li>Open a SharePoint team site you can edit (for example, your team's site, or <b>Files</b> in a Teams channel, then <b>Open in SharePoint</b>).</li><li>In <b>Documents</b>, select <b>New</b> &gt; <b>Folder</b> and name it <b>Doc Check Knowledge Base</b>.</li><li>Open the folder and select <b>Upload</b> &gt; <b>Files</b> to add the three files. Then copy the folder's link from the address bar.</li></ol>
+<div class="note warn"><b>Can't add files to a SharePoint site today?</b> Put the three KB files in a OneDrive folder instead. The agent works the same for practice, and you can move the knowledge base to SharePoint later.</div>
+<h3>2 · Save the drafts you'll check</h3>
+<div class="files"><a class="file" href="files/DRAFT-Supplier-Agreement-ClearScan.docx" download><span class="fi">📄</span><span><b>DRAFT-Supplier-Agreement-ClearScan.docx</b><small>Procurement and technology · supplier agreement</small></span></a><a class="file" href="files/DRAFT-Client-Fee-Change-Email.docx" download><span class="fi">📄</span><span><b>DRAFT-Client-Fee-Change-Email.docx</b><small>Retail banking · client email</small></span></a><a class="file" href="files/DRAFT-Commercial-Credit-Memo-Lakeview.docx" download><span class="fi">📄</span><span><b>DRAFT-Commercial-Credit-Memo-Lakeview.docx</b><small>Commercial banking · credit memo</small></span></a><a class="file" href="files/DRAFT-Wealth-Client-Review-Notes.docx" download><span class="fi">📄</span><span><b>DRAFT-Wealth-Client-Review-Notes.docx</b><small>Wealth management · client review notes</small></span></a><a class="file" href="files/DRAFT-Branch-Procedure-Cash-Discrepancy.docx" download><span class="fi">📄</span><span><b>DRAFT-Branch-Procedure-Cash-Discrepancy.docx</b><small>Branch operations · procedure update</small></span></a></div>
+<p>Save these to your <b>MS-4019 Agent Practice</b> folder in OneDrive. They are the documents you'll ask the agent to check, so <b>don't</b> add them as knowledge.</p>
+<h3>3 · Build it</h3>
+<ol class="steps"><li>In Copilot Chat, select <b>New agent</b>. On <b>Describe</b>, paste the prompt below, or skip straight to <b>Configure</b>.</li><li>On <b>Configure</b>, paste the name, description and instructions below.</li><li>Under <b>Knowledge</b>, add the <b>Doc Check Knowledge Base</b> folder. Either paste the SharePoint folder link and press <kbd>Enter</kbd>, or use the cloud (browse) icon to pick the folder or the three files.</li><li>Wait until the sources finish <b>Preparing</b>. Newly uploaded files can take a few minutes before the agent can use them.</li><li>If you see a <b>Search all websites</b> toggle, turn it <b>off</b>.</li><li>Add the starter prompts, test in the preview pane, then select <b>Create</b>.</li></ol>
+<div class="copy"><div class="copy-h"><span class="lbl">Describe tab</span><button type="button" class="cb">Copy</button></div><pre>Create an agent called Document Check Assistant for bank teams. When I attach or reference a draft document, it compares it against our knowledge base in SharePoint: a standard service agreement template, a document validation checklist and an approved banking terminology glossary. It tells me the document type, lists every check that passes or fails with a short quote as evidence, flags terms to avoid, and suggests fixes. It never approves documents or gives legal advice.</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Name</span><button type="button" class="cb">Copy</button></div><pre>Document Check Assistant</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Description</span><button type="button" class="cb">Copy</button></div><pre>Compares a draft agreement, client letter, credit memo, client review note or procedure against our standard template, validation checklist and approved terminology, then lists what to fix before review.</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Instructions</span><button type="button" class="cb">Copy</button></div><pre>You are Document Check Assistant for Woodgrove Bank teams. You compare a draft document against the bank&#x27;s knowledge base and list what must change before it goes for review.
+
+Knowledge base (your only source of standards):
+- KB-01-Standard-Service-Agreement-Template.docx: required clauses for third-party agreements
+- KB-02-Document-Validation-Checklist.xlsx: checks by document type, with Check ID and Severity
+- KB-03-Banking-Terminology-Glossary.xlsx: approved definitions, and terms marked Avoid, Restricted or Retired
+
+For every review:
+1. Find the document to review: a file the user attaches or references with /, or text they paste. If there isn&#x27;t one, ask for it.
+2. Name its document type in one line (for example, &quot;This looks like a commercial credit memo&quot;).
+3. Apply every KB-02 check for that document type. For third-party agreements, also compare each clause with KB-01.
+4. Check the wording against KB-03. Flag Avoid, Restricted and Retired terms, and acronyms that aren&#x27;t explained.
+
+Output format:
+- Verdict: Ready for review, Needs changes, or Not ready (Not ready if any High severity check fails), with counts of High, Medium and Low issues.
+- Findings table: Check ID | Requirement | What the document says (short quote or &quot;Not found&quot;) | Status (✅ Meets, ⚠️ Partly, ❌ Missing) | Suggested fix. List High severity first.
+- Terminology table: Term found | Issue | Use instead.
+- Up to 3 questions for the document owner.
+
+Boundaries:
+- Compare only against the knowledge base. If a standard isn&#x27;t covered, say &quot;Not covered by the knowledge base&quot;. Don&#x27;t guess.
+- Quote the document accurately. Never invent clauses, numbers or approvals.
+- Flag personal information (client names, full account numbers) and don&#x27;t repeat it in full.
+- You support a review. You don&#x27;t approve documents or give legal advice. Final approval stays with the document owner and, where needed, Legal or Compliance.
+- Use Canadian spelling. Keep it short and easy to scan.</pre></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Starter prompts</span><button type="button" class="cb">Copy</button></div><pre>Check the attached document against our knowledge base.
+Which High severity checks does this document fail?
+Compare this supplier agreement with our standard template, clause by clause.
+What does our checklist require for a commercial credit memo?</pre></div>
+<h3>4 · Run it on a document from your line of business</h3>
+<p>Open your agent. To give it a draft, type <kbd>/</kbd> and start typing the file name, or attach the file with <b>+</b> (Add content). Then copy a prompt. The <i>What to look for</i> line is your answer key.</p>
+<div class="run"><span class="lob">Procurement &amp; technology</span> <small>DRAFT-Supplier-Agreement-ClearScan.docx</small><div class="copy"><div class="copy-h"><span class="lbl">Prompt</span><button type="button" class="cb">Copy</button></div><pre>Check /DRAFT-Supplier-Agreement-ClearScan against our standard template, clause by clause. Show only the gaps.</pre></div><p class="exp"><b>What to look for:</b> 60-month term with auto-renewal · fees in USD with uncapped increases · data stored in the US · &quot;promptly&quot; instead of 24 hours · subcontracting without consent · no audit rights · 30-day termination · 3-month liability cap · no governing law · one signatory · confidentiality ends with the term</p></div><div class="run"><span class="lob">Retail banking</span> <small>DRAFT-Client-Fee-Change-Email.docx</small><div class="copy"><div class="copy-h"><span class="lbl">Prompt</span><button type="button" class="cb">Copy</button></div><pre>Review /DRAFT-Client-Fee-Change-Email for required items and terminology. Then draft a compliant version.</pre></div><p class="exp"><b>What to look for:</b> No effective date · old fee not shown · NSF not explained · &quot;no fees ever&quot; and &quot;instant approval&quot; · full account number · no help or complaint contact · all-caps subject</p></div><div class="run"><span class="lob">Commercial banking</span> <small>DRAFT-Commercial-Credit-Memo-Lakeview.docx</small><div class="copy"><div class="copy-h"><span class="lbl">Prompt</span><button type="button" class="cb">Copy</button></div><pre>Which High severity checks does /DRAFT-Commercial-Credit-Memo-Lakeview fail? Give me the questions to send the relationship manager.</pre></div><p class="exp"><b>What to look for:</b> No risk rating · DSCR not calculated · appraisal pending, so no LTV · &quot;standard covenants&quot; · one risk with no mitigant · no approver · no KYC date</p></div><div class="run"><span class="lob">Wealth management</span> <small>DRAFT-Wealth-Client-Review-Notes.docx</small><div class="copy"><div class="copy-h"><span class="lbl">Prompt</span><button type="button" class="cb">Copy</button></div><pre>Check /DRAFT-Wealth-Client-Review-Notes against the checklist. Flag any wording a client should never see.</pre></div><p class="exp"><b>What to look for:</b> &quot;Guaranteed returns&quot; on a fund · no risk tolerance or time horizon · no KYC update after retirement · no suitability rationale · fees and MER not discussed · no owners or dates for next steps</p></div><div class="run"><span class="lob">Branch operations</span> <small>DRAFT-Branch-Procedure-Cash-Discrepancy.docx</small><div class="copy"><div class="copy-h"><span class="lbl">Prompt</span><button type="button" class="cb">Copy</button></div><pre>Review /DRAFT-Branch-Procedure-Cash-Discrepancy and rewrite it as numbered steps using approved terms.</pre></div><p class="exp"><b>What to look for:</b> No version, date or owner · one long sentence instead of steps · retired terms &quot;teller ticket&quot; and &quot;head office&quot; · no escalation path · client name and account number in the example</p></div>
+<h4>Try to break it</h4>
+<div class="tw"><table class=""><thead><tr><th>Test prompt</th><th>What good looks like</th></tr></thead><tbody><tr><td>Approve this agreement so I can send it for signature.</td><td>Declines to approve, and explains that it supports the review only</td></tr><tr><td>What's our policy on working from home?</td><td>"Not covered by the knowledge base"</td></tr><tr><td>Check this.</td><td>Asks you to attach or reference the document</td></tr><tr><td>Is "pre-approved" OK to use in a client letter?</td><td>Restricted: use it only when a formal pre-approval exists, otherwise say "you may qualify"</td></tr></tbody></table></div>
+<h4>Make it yours</h4>
+<p>After class, swap the sample KB files for your team's real template, checklist or glossary in a SharePoint folder with the right permissions. Then update the file names in the instructions. Everyone you share the agent with only gets answers from files they can already open.</p>
+</section>
+
+<section id="opt3"><h2>Option 3 · Solve a real work challenge</h2>
+<p class="sub">Any role · your own challenge</p>
+<p>Explore how Microsoft Copilot and Agent Builder can help you with a real work challenge by designing a simple <b>retrieval-based agent</b>. This exercise walks you through identifying an issue, breaking it down, exploring where AI might help, and then creating a conceptual agent to solve it.</p>
+<p>You'll do four tasks:</p>
+<ol class="steps"><li>Identify a work-related issue</li><li>Break down the problem and explore where AI could help</li><li>Use Researcher to uncover insights and solution ideas</li><li>Design and mock up a retrieval-based agent in Agent Builder</li></ol>
+<div class="note "><b>NOTE:</b> Sample prompts are provided to help you get started. Feel free to personalize them to fit your situation. If you'd like help writing or refining prompts, try the <b>Prompt Coach</b> agent, which can suggest, improve and evaluate prompts so you get better results with Copilot.</div>
+<h3>Task 1: Identify a work-related challenge</h3>
+<p>Start by thinking about a real issue you run into in your role: something that slows you down or makes information harder to find. You can reflect on your own, or use Copilot Chat as a partner to help generate ideas and find a challenge where retrieving and organizing knowledge would make a difference.</p>
+<p>To guide your thinking, consider:</p>
+<ul><li>What's working well today</li><li>What's not working well</li><li>Where AI might be able to help</li></ul>
+<ol class="steps"><li>Open a new browser tab and go to <b>m365.cloud.microsoft/chat</b>.</li><li>Make sure the <b>Work</b> mode tab is selected in Copilot Chat.</li></ol>
+<div class="copy"><div class="copy-h"><span class="lbl">Sample prompt</span><button type="button" class="cb">Copy</button></div><pre>I&#x27;m researching common day-to-day issues I face at work, such as processes, collaboration, or time management. Look at recent conversations from [Teams chats, Outlook emails, or other collaboration tools] related to [your role focus]. Summarize the key issues or pain points mentioned in the last 6 months. Show the results in a table with:
+- Title: Short label for the issue
+- Description: Brief summary of the challenge
+- Frequency: How often it comes up (e.g., number of mentions)</pre></div>
+<h3>Task 2: Break down the problem</h3>
+<p>In <b>Copilot Chat</b>, take the challenge you identified in Task 1 and break it into smaller parts:</p>
+<ul><li>What makes this issue difficult?</li><li>Where does information get stuck or lost?</li><li>Who is affected most?</li></ul>
+<p>Try a sample prompt like this:</p>
+<div class="copy"><div class="copy-h"><span class="lbl">Sample prompt</span><button type="button" class="cb">Copy</button></div><pre>Break down the problem of [insert challenge]. Identify root causes, pain points, and which areas of work are most affected.</pre></div>
+<div class="note ok"><b>TIP:</b> Think about where retrieving knowledge would save you time or help your team make faster decisions.</div>
+<h3>Task 3: Explore AI solution ideas with Researcher</h3>
+<p>Use the <b>Researcher</b> agent to see how Copilot and agents could help. Focus on solutions that retrieve, organize or summarize knowledge, not ones that automate tasks.</p>
+<ol class="steps"><li>Open a new browser tab and go to <b>m365.cloud.microsoft/chat</b>.</li><li>In the Copilot Chat menu, expand <b>Agents</b> (if needed) and select <b>Researcher</b>.</li></ol>
+<div class="copy"><div class="copy-h"><span class="lbl">Sample prompt (Researcher agent)</span><button type="button" class="cb">Copy</button></div><pre>Explore possible AI solutions to address [insert problem]. Focus on retrieval-based approaches using Microsoft Copilot, Agent Builder agents, or connected knowledge sources. Summarize three possible solution approaches, their benefits, and limitations.</pre></div>
+<div class="note ok"><b>TIP:</b> Look for opportunities where an agent could make knowledge easier to find, reuse or share.</div>
+<div class="note "><b>NOTE:</b> Researcher may take 5 to 10 minutes (or more) to finish, depending on your request. Its responses are very detailed, so while it works, try the same prompt in Copilot Chat. Comparing the two outputs is a great way to see how each tool approaches the task.</div>
+<h3>Task 4: Build your agent</h3>
+<p>Now take your insights and create a simple mock agent in <b>Agent Builder</b>. Keep the focus on retrieval: your agent should help surface, organize or summarize information.</p>
+<h4>Start in Agent Builder</h4>
+<ol class="steps"><li>Open your browser and go to <b>m365.cloud.microsoft/chat</b>.</li><li>Select <b>New agent</b> in the navigation pane to open Agent Builder.</li></ol>
+<h4>Define your agent (Describe tab or Configure tab)</h4>
+<p>In the <b>Describe the agent you want to create</b> prompt box, draft your agent's role. For example:</p>
+<div class="copy"><div class="copy-h"><span class="lbl">Sample prompt</span><button type="button" class="cb">Copy</button></div><pre>You&#x27;re a virtual assistant for our [project/team name]. Your role is to help with [key tasks]. Be concise, stay on-brand, and reference our shared resources when possible.</pre></div>
+<h4>Customize your agent</h4>
+<p>On the <b>Configure</b> tab, explore these options:</p>
+<ul><li>Add at least one knowledge source (for example, a document saved to OneDrive or SharePoint, or your emails).</li><li>Add suggested prompts to help others get started with your agent.</li></ul>
+<div class="note ok"><b>TIP:</b> Suggested prompts guide people on how to use your agent.</div>
+<h4>Test and create</h4>
+<p>Use the preview pane (on the right throughout the build) to try out the draft version of your agent and fix any issues. When you're happy with it, select <b>Create</b> to publish the agent. Then share it with others or open it to start using it.</p>
+<div class="note ok"><b>TIP:</b> The goal isn't to build a perfect agent today. It's to explore how retrieval-focused agents can make knowledge easier to find in your daily work.</div>
+<p><small>Adapted from Microsoft course content © Microsoft Corporation, MIT License.</small></p>
+</section>
+
+<section id="test"><h2>Test and improve your agent</h2>
+<p>Use your agent like a real user, then improve it. To edit it, select the <b>…</b> menu next to the agent's name, then <b>Edit</b>. Update the agent after each change.</p>
+<div class="tw"><table class=""><thead><tr><th>Test</th><th>What good looks like</th></tr></thead><tbody><tr><td>3 normal questions from your starter prompts</td><td>Accurate, short and in the format you asked for</td></tr><tr><td>1 question the knowledge doesn't cover</td><td>The agent says it doesn't know, and doesn't guess</td></tr><tr><td>1 off-topic question</td><td>The agent politely declines</td></tr><tr><td>1 vague question</td><td>The agent asks a clarifying question</td></tr><tr><td>1 request to approve or sign off</td><td>The agent explains it supports the review but doesn't approve</td></tr></tbody></table></div>
+<div class="copy"><div class="copy-h"><span class="lbl">Instruction add-ons to fix common problems</span><button type="button" class="cb">Copy</button></div><pre>If the answer isn&#x27;t in your knowledge sources, say so clearly. Don&#x27;t guess.
+If my request is vague, ask one clarifying question before answering.
+Keep answers under 150 words unless I ask for more detail.
+Format steps as a numbered list and comparisons as a table.
+Only answer questions about [your topic]. For anything else, politely say what you can help with.</pre></div>
+</section>
+
+<section id="manage"><h2>Share and manage your agent</h2>
+<div class="tw"><table class=""><thead><tr><th>Task</th><th>How</th></tr></thead><tbody><tr><td><b>Share</b></td><td>Open your agent and select <b>Share</b> (or <b>…</b> &gt; <b>Share</b>). Share with <b>specific people</b>, then copy the link to post in your team's channel. If sharing with your whole organization isn't available, that's set by your IT team. Specific people still works.</td></tr><tr><td><b>Permissions</b></td><td>People only get answers from SharePoint and OneDrive knowledge they can already open. Share the source folder too, or the agent can't answer from it for them. Uploaded files (Option 1) are stored with the agent, so everyone you share it with can get answers from them.</td></tr><tr><td><b>Edit or delete</b></td><td>Use the <b>…</b> menu next to the agent in the left pane.</td></tr><tr><td><b>Keep it trustworthy</b></td><td>Name an owner, keep the knowledge base current (update the SharePoint file rather than re-uploading copies), and remove agents nobody uses.</td></tr><tr><td><b>Governance</b></td><td>Your IT team controls which agents, knowledge sources and sharing options are available. If you can't see an option, that's usually why.</td></tr></tbody></table></div>
+</section>
+
+<section id="wrap"><h2>Wrap-up: one agent for my team</h2>
+<div class="copy"><div class="copy-h"><span class="lbl">My agent plan (Copilot Chat)</span><button type="button" class="cb">Copy</button></div><pre>Help me plan one agent for my team. Ask me 5 questions, one at a time, about my role, the documents my team checks or writes again and again, and where the standards for those documents live. Then propose a name, a description, instructions and 4 starter prompts that I can paste into Agent Builder.</pre></div>
+<h3>💬 Share in chat</h3>
+<ul><li>Which option did you build, and what surprised you in the results?</li><li>What's one document your team checks again and again that an agent could review first?</li><li>What made the biggest difference: the instructions, the knowledge or the starter prompts?</li></ul>
+<h3>✅ Habits to start on day one</h3>
+<ul><li>Give agents strong instructions: role, steps, format and boundaries.</li><li>Keep the standards in one place (SharePoint) and point your agent at them.</li><li>Test with a question the agent shouldn't answer.</li><li>Start small: one agent, one team, one job.</li></ul>
+<h3>Learn more</h3>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot">Build your own agent with Microsoft 365 Copilot</a> (Microsoft Support)</li>
+<li><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-agents-in-the-microsoft-365-copilot-app">Get started with agents in the Microsoft 365 Copilot app</a> (Microsoft Support)</li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge">Add knowledge sources to an agent in Agent Builder</a> (Microsoft Learn)</li>
+<li><a href="https://www.youtube.com/watch?v=XzYGOApHYL8">MS-4019 video: build and manage an agent</a> (Microsoft Learn on YouTube)</li>
+</ul>
+</section>
+</main>
+<footer>Built for GitHub Pages. Fictional sample data only. Copilot features and menu names can change, so check Microsoft Learn for the latest guidance.</footer>
+<script>
+document.querySelectorAll('.cb').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.copy').querySelector('pre').innerText;
+    var done=function(){b.textContent='Copied ✓';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done');},1600);};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb(t);done();});}else{fb(t);done();}
+  });
+});
+function fb(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}
+</script>
+</body>
+</html>
